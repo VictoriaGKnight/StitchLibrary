@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { initializeDatabase } = require('./database/setup');
+const logger = require('./middleware/logger');
 
 // Import resource routes
 const patternRoutes = require('./routes/patterns');
@@ -17,6 +18,7 @@ const PORT = process.env.PORT || 3000;
 // Basic middleware
 app.use(cors());
 app.use(express.json());
+app.use(logger);
 
 // Welcome endpoint
 app.get('/', (req, res) => {
