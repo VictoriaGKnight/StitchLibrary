@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/projects/1"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "817"
+    ETag: W/"331-uQu1SGKrrW6466zvB/AI7c4Y55A"
+    Date: Fri, 11 Dec 2026 02:59:20 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "name": "Personalized Floral Tote Bag",
+        "description": "Quilted tote bag with a floral monogram.",
+        "status": "In Progress",
+        "sewingPatternId": 3,
+        "embroideryDesignId": 1,
+        "createdAt": "2026-12-11T01:45:33.176Z",
+        "updatedAt": "2026-12-11T01:45:33.176Z",
+        "SewingPattern": {
+          "id": 3,
+          "name": "Quilted Tote Bag",
+          "category": "Bags",
+          "difficulty": "Intermediate",
+          "fabricRequirements": "Cotton fabric, lining, and batting",
+          "fileLocation": "patterns/tote-bag.pdf",
+          "notes": "Add reinforced straps.",
+          "createdAt": "2026-12-11T01:45:33.143Z",
+          "updatedAt": "2026-12-11T01:45:33.143Z"
+        },
+        "EmbroideryDesign": {
+          "id": 1,
+          "name": "Floral Monogram",
+          "category": "Monograms",
+          "dimensions": "5 x 7 inches",
+          "stitchCount": 8500,
+          "fileFormat": "PES",
+          "fileLocation": "designs/floral-monogram.pes",
+          "createdAt": "2026-12-11T01:45:33.162Z",
+          "updatedAt": "2026-12-11T01:45:33.162Z"
+        }
+      }
+order: 1000

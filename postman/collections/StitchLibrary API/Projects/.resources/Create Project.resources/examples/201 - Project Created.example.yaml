@@ -1,0 +1,67 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/projects"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \    \"name\": \"Personalized Wristlet\",\r
+
+      \    \"description\": \"Create a floral wristlet key fob with an embroidered monogram.\",\r
+
+      \    \"status\": \"Planned\",\r
+
+      \    \"sewingPatternId\": 1,\r
+
+      \    \"embroideryDesignId\": 1\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "830"
+    ETag: W/"33e-07AtUJQHRYqZZ4GVbUQxF/dWTx0"
+    Date: Fri, 11 Dec 2026 03:00:18 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 6,
+        "name": "Personalized Wristlet",
+        "description": "Create a floral wristlet key fob with an embroidered monogram.",
+        "status": "Planned",
+        "sewingPatternId": 1,
+        "embroideryDesignId": 1,
+        "createdAt": "2026-12-11T03:00:18.356Z",
+        "updatedAt": "2026-12-11T03:00:18.356Z",
+        "SewingPattern": {
+          "id": 1,
+          "name": "Wristlet Key Fob",
+          "category": "Accessories",
+          "difficulty": "Beginner",
+          "fabricRequirements": "Cotton fabric and interfacing",
+          "fileLocation": "patterns/wristlet.pdf",
+          "notes": "Requires key fob hardware.",
+          "createdAt": "2026-12-11T01:45:33.143Z",
+          "updatedAt": "2026-12-11T01:45:33.143Z"
+        },
+        "EmbroideryDesign": {
+          "id": 1,
+          "name": "Floral Monogram",
+          "category": "Monograms",
+          "dimensions": "5 x 7 inches",
+          "stitchCount": 8500,
+          "fileFormat": "PES",
+          "fileLocation": "designs/floral-monogram.pes",
+          "createdAt": "2026-12-11T01:45:33.162Z",
+          "updatedAt": "2026-12-11T01:45:33.162Z"
+        }
+      }
+order: 1000

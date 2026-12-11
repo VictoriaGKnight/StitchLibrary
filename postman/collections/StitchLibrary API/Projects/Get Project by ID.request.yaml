@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{baseURL}}/api/projects/1"
+method: GET
+examples: .resources/Get Project by ID.resources/examples
+order: 2000

@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{baseURL}}"
+method: GET
+examples: .resources/Welcome.resources/examples
+order: 6000

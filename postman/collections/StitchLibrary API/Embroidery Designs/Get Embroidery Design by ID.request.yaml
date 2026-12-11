@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{baseURL}}/api/designs/1"
+method: GET
+examples: .resources/Get Embroidery Design by ID.resources/examples
+order: 2000

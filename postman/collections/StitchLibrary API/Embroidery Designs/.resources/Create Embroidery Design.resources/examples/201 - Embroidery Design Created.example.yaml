@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/designs"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \    \"name\": \"Vintage Floral Bow\",\r
+
+      \    \"category\": \"Floral\",\r
+
+      \    \"dimensions\": \"5x7\",\r
+
+      \    \"stitchCount\": 6500,\r
+
+      \    \"fileFormat\": \"PES\",\r
+
+      \    \"fileLocation\": \"designs/vintage-floral-bow.pes\"\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "239"
+    ETag: W/"ef-sYIO+Djdd3o+ZiaMfg9Wff8mJ+w"
+    Date: Fri, 11 Dec 2026 02:55:05 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 5,
+        "name": "Vintage Floral Bow",
+        "category": "Floral",
+        "dimensions": "5x7",
+        "stitchCount": 6500,
+        "fileFormat": "PES",
+        "fileLocation": "designs/vintage-floral-bow.pes",
+        "updatedAt": "2026-12-11T02:55:05.456Z",
+        "createdAt": "2026-12-11T02:55:05.456Z"
+      }
+order: 1000

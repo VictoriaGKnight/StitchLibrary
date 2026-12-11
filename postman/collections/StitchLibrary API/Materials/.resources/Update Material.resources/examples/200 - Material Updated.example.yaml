@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/materials/8"
+  method: PUT
+  body:
+    type: json
+    content: "{\r
+
+      \    \"quantity\": 2.25,\r
+
+      \    \"notes\": \"Used 1.25 yards for a sewing project.\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "241"
+    ETag: W/"f1-nxA9BAjyMU8oCjhLKKW6i+EFypo"
+    Date: Fri, 11 Dec 2026 03:08:08 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 8,
+        "name": "Vintage Floral Cotton",
+        "category": "Fabric",
+        "quantity": 2.25,
+        "unit": "Yards",
+        "color": "Pink and Cream",
+        "notes": "Used 1.25 yards for a sewing project.",
+        "createdAt": "2026-12-11T03:07:04.155Z",
+        "updatedAt": "2026-12-11T03:08:08.234Z"
+      }
+order: 1000

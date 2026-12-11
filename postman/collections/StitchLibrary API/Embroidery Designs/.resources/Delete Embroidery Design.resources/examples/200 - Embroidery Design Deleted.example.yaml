@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/designs/5"
+  method: DELETE
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "53"
+    ETag: W/"35-vNV5ug5YmkTVwGCppf4zMuSMrrE"
+    Date: Fri, 11 Dec 2026 02:57:21 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Embroidery design deleted successfully."
+      }
+order: 1000

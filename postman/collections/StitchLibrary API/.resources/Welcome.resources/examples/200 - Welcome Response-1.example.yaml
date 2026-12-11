@@ -1,0 +1,31 @@
+$kind: http-example
+name: 200 - Welcome Response
+request:
+  url: "{{baseURL}}"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "187"
+    ETag: W/"bb-JkIrMkvUf434gatqSId8QnYFGCQ"
+    Date: Fri, 11 Dec 2026 02:45:15 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Welcome to the StitchLibrary API!",
+        "version": "1.0.0",
+        "endpoints": {
+          "patterns": "/api/patterns",
+          "designs": "/api/designs",
+          "projects": "/api/projects",
+          "materials": "/api/materials"
+        }
+      }
+order: 2000

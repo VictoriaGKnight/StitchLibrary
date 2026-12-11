@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/patterns/1"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "290"
+    ETag: W/"122-eHWBZEVPoJPzJzHvl4f5GbQiSBk"
+    Date: Fri, 11 Dec 2026 02:47:41 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "name": "Wristlet Key Fob",
+        "category": "Accessories",
+        "difficulty": "Beginner",
+        "fabricRequirements": "Cotton fabric and interfacing",
+        "fileLocation": "patterns/wristlet.pdf",
+        "notes": "Requires key fob hardware.",
+        "createdAt": "2026-12-11T01:45:33.143Z",
+        "updatedAt": "2026-12-11T01:45:33.143Z"
+      }
+order: 1000

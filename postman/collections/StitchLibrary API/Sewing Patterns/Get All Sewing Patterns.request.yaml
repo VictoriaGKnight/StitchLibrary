@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{baseURL}}/api/patterns"
+method: GET
+examples: .resources/Get All Sewing Patterns.resources/examples
+order: 1000

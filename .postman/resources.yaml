@@ -2,6 +2,13 @@
 workspace:
   id: 2a39529d-f3bc-4ecc-8edb-f9b1fc328579
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/StitchLibrary API: 60184128-76552046-3009-46fb-b80b-11a43ab9b83b
+  globals:
+    ../postman/globals/workspace.globals.yaml: aefc1e2f-3f12-4316-8c25-fcdf6ea92e72
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:

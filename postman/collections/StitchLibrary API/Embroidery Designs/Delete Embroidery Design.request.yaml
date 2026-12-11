@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{baseURL}}/api/designs/5"
+method: DELETE
+examples: .resources/Delete Embroidery Design.resources/examples
+order: 5000

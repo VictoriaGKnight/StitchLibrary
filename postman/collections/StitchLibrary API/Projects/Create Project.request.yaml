@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseURL}}/api/projects"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Personalized Wristlet\",\r
+
+    \    \"description\": \"Create a floral wristlet key fob with an embroidered monogram.\",\r
+
+    \    \"status\": \"Planned\",\r
+
+    \    \"sewingPatternId\": 1,\r
+
+    \    \"embroideryDesignId\": 1\r
+
+    }"
+examples: .resources/Create Project.resources/examples
+order: 3000

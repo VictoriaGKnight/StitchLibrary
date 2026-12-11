@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/materials"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \    \"name\": \"Vintage Floral Cotton\",\r
+
+      \    \"category\": \"Fabric\",\r
+
+      \    \"quantity\": 3.5,\r
+
+      \    \"unit\": \"Yards\",\r
+
+      \    \"color\": \"Pink and Cream\",\r
+
+      \    \"notes\": \"Purchased for upcoming sewing projects.\"\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "242"
+    ETag: W/"f2-xabAu2xiLpyEqHFoKjDFoc5PZ3o"
+    Date: Fri, 11 Dec 2026 03:07:04 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 8,
+        "name": "Vintage Floral Cotton",
+        "category": "Fabric",
+        "quantity": 3.5,
+        "unit": "Yards",
+        "color": "Pink and Cream",
+        "notes": "Purchased for upcoming sewing projects.",
+        "updatedAt": "2026-12-11T03:07:04.155Z",
+        "createdAt": "2026-12-11T03:07:04.155Z"
+      }
+order: 1000

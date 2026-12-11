@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/patterns"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \    \"name\": \"Drawstring Gift Bag\",\r
+
+      \    \"category\": \"Bags\",\r
+
+      \    \"difficulty\": \"Beginner\",\r
+
+      \    \"fabricRequirements\": \"0.5 yards of cotton fabric\",\r
+
+      \    \"fileLocation\": \"patterns/drawstring-bag.pdf\",\r
+
+      \    \"notes\": \"Reusable fabric gift bag with ribbon closure\"\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "307"
+    ETag: W/"133-60F7O4kUfqkq57VaI+ED2hghNgw"
+    Date: Fri, 11 Dec 2026 02:48:37 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 6,
+        "name": "Drawstring Gift Bag",
+        "category": "Bags",
+        "difficulty": "Beginner",
+        "fabricRequirements": "0.5 yards of cotton fabric",
+        "fileLocation": "patterns/drawstring-bag.pdf",
+        "notes": "Reusable fabric gift bag with ribbon closure",
+        "updatedAt": "2026-12-11T02:48:36.976Z",
+        "createdAt": "2026-12-11T02:48:36.976Z"
+      }
+order: 1000

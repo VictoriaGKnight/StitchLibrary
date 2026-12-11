@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseURL}}/api/designs"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Vintage Floral Bow\",\r
+
+    \    \"category\": \"Floral\",\r
+
+    \    \"dimensions\": \"5x7\",\r
+
+    \    \"stitchCount\": 6500,\r
+
+    \    \"fileFormat\": \"PES\",\r
+
+    \    \"fileLocation\": \"designs/vintage-floral-bow.pes\"\r
+
+    }"
+examples: .resources/Create Embroidery Design.resources/examples
+order: 3000

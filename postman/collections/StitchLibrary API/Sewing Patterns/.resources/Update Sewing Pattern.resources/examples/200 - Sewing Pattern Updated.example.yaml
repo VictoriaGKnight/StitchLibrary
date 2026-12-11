@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/patterns/6"
+  method: PUT
+  body:
+    type: json
+    content: "{\r
+
+      \    \"difficulty\": \"Intermediate\",\r
+
+      \    \"fabricRequirements\": \"0.75 yards of cotton fabric\",\r
+
+      \    \"notes\": \"Updated design with a lined interior\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "304"
+    ETag: W/"130-9KurpZbTRPLh4dzZ6Ny9Yh4ejH0"
+    Date: Fri, 11 Dec 2026 02:49:52 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 6,
+        "name": "Drawstring Gift Bag",
+        "category": "Bags",
+        "difficulty": "Intermediate",
+        "fabricRequirements": "0.75 yards of cotton fabric",
+        "fileLocation": "patterns/drawstring-bag.pdf",
+        "notes": "Updated design with a lined interior",
+        "createdAt": "2026-12-11T02:48:36.976Z",
+        "updatedAt": "2026-12-11T02:49:52.734Z"
+      }
+order: 1000

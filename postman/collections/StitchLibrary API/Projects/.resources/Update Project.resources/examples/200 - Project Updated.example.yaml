@@ -1,0 +1,61 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/projects/6"
+  method: PUT
+  body:
+    type: json
+    content: "{\r
+
+      \    \"status\": \"In Progress\",\r
+
+      \    \"description\": \"Fabric has been cut and embroidery is in progress.\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "822"
+    ETag: W/"336-NnXDiFRD9A/F3mj9Jhn3rKYFeDc"
+    Date: Fri, 11 Dec 2026 03:01:15 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 6,
+        "name": "Personalized Wristlet",
+        "description": "Fabric has been cut and embroidery is in progress.",
+        "status": "In Progress",
+        "sewingPatternId": 1,
+        "embroideryDesignId": 1,
+        "createdAt": "2026-12-11T03:00:18.356Z",
+        "updatedAt": "2026-12-11T03:01:15.849Z",
+        "SewingPattern": {
+          "id": 1,
+          "name": "Wristlet Key Fob",
+          "category": "Accessories",
+          "difficulty": "Beginner",
+          "fabricRequirements": "Cotton fabric and interfacing",
+          "fileLocation": "patterns/wristlet.pdf",
+          "notes": "Requires key fob hardware.",
+          "createdAt": "2026-12-11T01:45:33.143Z",
+          "updatedAt": "2026-12-11T01:45:33.143Z"
+        },
+        "EmbroideryDesign": {
+          "id": 1,
+          "name": "Floral Monogram",
+          "category": "Monograms",
+          "dimensions": "5 x 7 inches",
+          "stitchCount": 8500,
+          "fileFormat": "PES",
+          "fileLocation": "designs/floral-monogram.pes",
+          "createdAt": "2026-12-11T01:45:33.162Z",
+          "updatedAt": "2026-12-11T01:45:33.162Z"
+        }
+      }
+order: 1000

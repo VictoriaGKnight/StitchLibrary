@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseURL}}/api/patterns/6"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"difficulty\": \"Intermediate\",\r
+
+    \    \"fabricRequirements\": \"0.75 yards of cotton fabric\",\r
+
+    \    \"notes\": \"Updated design with a lined interior\"\r
+
+    }"
+examples: .resources/Update Sewing Pattern.resources/examples
+order: 4000

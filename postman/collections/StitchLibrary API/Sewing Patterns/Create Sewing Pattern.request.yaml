@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseURL}}/api/patterns"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Drawstring Gift Bag\",\r
+
+    \    \"category\": \"Bags\",\r
+
+    \    \"difficulty\": \"Beginner\",\r
+
+    \    \"fabricRequirements\": \"0.5 yards of cotton fabric\",\r
+
+    \    \"fileLocation\": \"patterns/drawstring-bag.pdf\",\r
+
+    \    \"notes\": \"Reusable fabric gift bag with ribbon closure\"\r
+
+    }"
+examples: .resources/Create Sewing Pattern.resources/examples
+order: 3000

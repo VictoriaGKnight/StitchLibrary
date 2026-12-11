@@ -1,0 +1,51 @@
+$kind: collection
+description: |-
+  StartFragment
+
+  StitchLibrary is a RESTful API designed to help sewing and embroidery enthusiasts organize their sewing patterns, embroidery designs, projects, and material inventory.
+
+  The API is built using Node.js, Express, Sequelize, and SQLite.
+
+  ## Features
+
+  - Full CRUD operations for four primary resources
+      
+  - Project relationships with sewing patterns and embroidery designs
+      
+  - Material inventory management
+      
+  - Request logging
+      
+  - Input validation and centralized error handling
+      
+  - Automated testing with Jest and Supertest
+      
+
+  ## Base URL
+
+  `http://localhost:3000`
+
+  The API currently runs locally. Authentication, authorization, and production deployment will be implemented during the final project phase.
+
+  ## Request Format
+
+  All POST and PUT requests use JSON request bodies. All API responses are returned in JSON format.
+
+  PUT requests support partial updates. For update and delete requests, replace the example ID with the ID of an existing resource.
+
+  ## HTTP Status Codes
+
+  - 200 OK — Successful retrieval, update, or deletion
+      
+  - 201 Created — Resource successfully created
+      
+  - 400 Bad Request — Invalid request data
+      
+  - 404 Not Found — Resource or endpoint does not exist
+      
+  - 500 Internal Server Error — Unexpected server error
+      
+
+  EndFragment
+variables:
+  baseURL: ""

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseURL}}/api/projects/6"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"status\": \"In Progress\",\r
+
+    \    \"description\": \"Fabric has been cut and embroidery is in progress.\"\r
+
+    }"
+examples: .resources/Update Project.resources/examples
+order: 4000

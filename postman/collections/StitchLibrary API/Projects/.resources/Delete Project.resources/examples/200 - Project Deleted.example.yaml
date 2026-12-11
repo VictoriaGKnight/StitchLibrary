@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/projects/6"
+  method: DELETE
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "43"
+    ETag: W/"2b-spJS1R5DvPJOxCOzOcN94jIx94M"
+    Date: Fri, 11 Dec 2026 03:02:08 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Project deleted successfully."
+      }
+order: 1000

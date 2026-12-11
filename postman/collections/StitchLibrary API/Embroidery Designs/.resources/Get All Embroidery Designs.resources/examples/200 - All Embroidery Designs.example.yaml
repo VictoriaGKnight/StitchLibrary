@@ -1,0 +1,66 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/designs"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "976"
+    ETag: W/"3d0-MjDQH2fsFdMgq9ng2GAp0isnVLc"
+    Date: Fri, 11 Dec 2026 02:53:12 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "name": "Floral Monogram",
+          "category": "Monograms",
+          "dimensions": "5 x 7 inches",
+          "stitchCount": 8500,
+          "fileFormat": "PES",
+          "fileLocation": "designs/floral-monogram.pes",
+          "createdAt": "2026-12-11T01:45:33.162Z",
+          "updatedAt": "2026-12-11T01:45:33.162Z"
+        },
+        {
+          "id": 2,
+          "name": "Christmas Bow",
+          "category": "Holiday",
+          "dimensions": "4 x 4 inches",
+          "stitchCount": 4200,
+          "fileFormat": "PES",
+          "fileLocation": "designs/christmas-bow.pes",
+          "createdAt": "2026-12-11T01:45:33.162Z",
+          "updatedAt": "2026-12-11T01:45:33.162Z"
+        },
+        {
+          "id": 3,
+          "name": "Wildflower Bouquet",
+          "category": "Floral",
+          "dimensions": "5 x 7 inches",
+          "stitchCount": 12500,
+          "fileFormat": "PES",
+          "fileLocation": "designs/wildflowers.pes",
+          "createdAt": "2026-12-11T01:45:33.162Z",
+          "updatedAt": "2026-12-11T01:45:33.162Z"
+        },
+        {
+          "id": 4,
+          "name": "Script Alphabet",
+          "category": "Lettering",
+          "dimensions": "2 x 2 inches",
+          "stitchCount": 1800,
+          "fileFormat": "PES",
+          "fileLocation": "designs/script-alphabet.pes",
+          "createdAt": "2026-12-11T01:45:33.162Z",
+          "updatedAt": "2026-12-11T01:45:33.162Z"
+        }
+      ]
+order: 1000

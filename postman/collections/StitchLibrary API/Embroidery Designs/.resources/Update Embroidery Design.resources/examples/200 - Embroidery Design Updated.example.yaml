@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/designs/5"
+  method: PUT
+  body:
+    type: json
+    content: "{\r
+
+      \    \"dimensions\": \"4x4\",\r
+
+      \    \"stitchCount\": 4800,\r
+
+      \    \"fileLocation\": \"designs/vintage-floral-bow-small.pes\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "245"
+    ETag: W/"f5-w7n139gR8WlUO5v6ppp9QJwpUwQ"
+    Date: Fri, 11 Dec 2026 02:55:56 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 5,
+        "name": "Vintage Floral Bow",
+        "category": "Floral",
+        "dimensions": "4x4",
+        "stitchCount": 4800,
+        "fileFormat": "PES",
+        "fileLocation": "designs/vintage-floral-bow-small.pes",
+        "createdAt": "2026-12-11T02:55:05.456Z",
+        "updatedAt": "2026-12-11T02:55:56.253Z"
+      }
+order: 1000

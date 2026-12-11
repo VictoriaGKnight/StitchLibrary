@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseURL}}/api/designs/5"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"dimensions\": \"4x4\",\r
+
+    \    \"stitchCount\": 4800,\r
+
+    \    \"fileLocation\": \"designs/vintage-floral-bow-small.pes\"\r
+
+    }"
+examples: .resources/Update Embroidery Design.resources/examples
+order: 4000

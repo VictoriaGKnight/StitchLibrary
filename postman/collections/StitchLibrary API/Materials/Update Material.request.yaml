@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseURL}}/api/materials/8"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"quantity\": 2.25,\r
+
+    \    \"notes\": \"Used 1.25 yards for a sewing project.\"\r
+
+    }"
+examples: .resources/Update Material.resources/examples
+order: 4000

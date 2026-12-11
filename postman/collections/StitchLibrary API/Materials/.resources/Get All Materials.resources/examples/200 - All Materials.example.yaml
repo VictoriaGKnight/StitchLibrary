@@ -1,0 +1,99 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/materials"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "1425"
+    ETag: W/"591-D98iWz8G01jUd3bBo6DpCK3tzSw"
+    Date: Fri, 11 Dec 2026 03:05:19 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "name": "Floral Cotton Fabric",
+          "category": "Fabric",
+          "quantity": 2.5,
+          "unit": "Yards",
+          "color": "Pink",
+          "notes": "Reserved for bags and accessories.",
+          "createdAt": "2026-12-11T01:45:33.190Z",
+          "updatedAt": "2026-12-11T01:45:33.190Z"
+        },
+        {
+          "id": 2,
+          "name": "Solid Cotton Fabric",
+          "category": "Fabric",
+          "quantity": 3,
+          "unit": "Yards",
+          "color": "Cream",
+          "notes": "Used for lining.",
+          "createdAt": "2026-12-11T01:45:33.190Z",
+          "updatedAt": "2026-12-11T01:45:33.190Z"
+        },
+        {
+          "id": 3,
+          "name": "Embroidery Thread",
+          "category": "Thread",
+          "quantity": 4,
+          "unit": "Spools",
+          "color": "White",
+          "notes": null,
+          "createdAt": "2026-12-11T01:45:33.190Z",
+          "updatedAt": "2026-12-11T01:45:33.190Z"
+        },
+        {
+          "id": 4,
+          "name": "Cutaway Stabilizer",
+          "category": "Stabilizer",
+          "quantity": 10,
+          "unit": "Sheets",
+          "color": "White",
+          "notes": null,
+          "createdAt": "2026-12-11T01:45:33.190Z",
+          "updatedAt": "2026-12-11T01:45:33.190Z"
+        },
+        {
+          "id": 5,
+          "name": "12-inch Zipper",
+          "category": "Hardware",
+          "quantity": 6,
+          "unit": "Pieces",
+          "color": "Pink",
+          "notes": null,
+          "createdAt": "2026-12-11T01:45:33.190Z",
+          "updatedAt": "2026-12-11T01:45:33.190Z"
+        },
+        {
+          "id": 6,
+          "name": "Fusible Fleece",
+          "category": "Interfacing",
+          "quantity": 0.75,
+          "unit": "Yards",
+          "color": "White",
+          "notes": null,
+          "createdAt": "2026-12-11T01:45:33.190Z",
+          "updatedAt": "2026-12-11T01:45:33.190Z"
+        },
+        {
+          "id": 7,
+          "name": "Key Fob Hardware",
+          "category": "Hardware",
+          "quantity": 0,
+          "unit": "Pieces",
+          "color": "Silver",
+          "notes": "Needs to be restocked.",
+          "createdAt": "2026-12-11T01:45:33.190Z",
+          "updatedAt": "2026-12-11T01:45:33.190Z"
+        }
+      ]
+order: 1000

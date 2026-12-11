@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{baseURL}}/api/patterns/6"
+method: DELETE
+examples: .resources/Delete Sewing Pattern.resources/examples
+order: 5000

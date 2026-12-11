@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseURL}}/api/patterns/6"
+  method: DELETE
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "50"
+    ETag: W/"32-xYATm9PlsBFKsF9+HPKqQHLoLQQ"
+    Date: Fri, 11 Dec 2026 02:51:31 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Sewing pattern deleted successfully."
+      }
+order: 1000
