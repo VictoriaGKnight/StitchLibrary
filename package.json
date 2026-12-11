@@ -2,9 +2,13 @@
   "name": "stitchlibrary",
   "version": "1.0.0",
   "description": "A REST API for organizing sewing patterns, embroidery designs, creative projects, and materials.",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "db:setup": "node database/setup.js",
+    "db:seed": "node database/seed.js",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage"
   },
   "repository": {
     "type": "git",
