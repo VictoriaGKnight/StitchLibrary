@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const { initializeDatabase } = require('./database/setup');
 const logger = require('./middleware/logger');
+const { errorHandler, notFound } = require('./middleware/errorHandler');
 
 // Import resource routes
 const patternRoutes = require('./routes/patterns');
@@ -39,6 +40,10 @@ app.use('/api/patterns', patternRoutes);
 app.use('/api/designs', designRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/materials', materialRoutes);
+
+// Register error handling middleware
+app.use(errorHandler);
+app.use(notFound);
 
 // Initialize the database before starting the server
 async function startServer() {
