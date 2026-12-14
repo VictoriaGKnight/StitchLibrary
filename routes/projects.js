@@ -1,17 +1,34 @@
 const express = require('express');
-const {
-    Project,
-    SewingPattern,
-    EmbroideryDesign
-} = require('../database/setup');
-
 const router = express.Router();
+
+const { Project, SewingPattern, EmbroideryDesign, Material } = require('../database/setup');
+
+// Fields accepted when creating or updating projects
+const PROJECT_FIELDS = [
+    'name',
+    'description',
+    'status',
+    'sewingPatternId',
+    'embroideryDesignId'
+];
+
+// Related resources included in project responses
+const PROJECT_INCLUDES = [
+    SewingPattern,
+    EmbroideryDesign,
+    {
+        model: Material,
+        through: {
+            attributes: ['quantityUsed']
+        } 
+    }
+];
 
 // GET all projects with associated patterns and designs
 router.get('/', async (req, res, next) => {
     try {
         const projects = await Project.findAll({
-            include: [SewingPattern, EmbroideryDesign],
+            include: PROJECT_INCLUDES,
             order: [['id', 'ASC']]
         });
 
@@ -25,7 +42,7 @@ router.get('/', async (req, res, next) => {
 router.get('/:id', async (req, res, next) => {
     try {
         const project = await Project.findByPk(req.params.id, {
-            include: [SewingPattern, EmbroideryDesign]
+            include: PROJECT_INCLUDES
         });
 
         if (!project) {
@@ -44,17 +61,11 @@ router.get('/:id', async (req, res, next) => {
 router.post('/', async (req, res, next) => {
     try {
         const project = await Project.create(req.body, {
-            fields: [
-                'name',
-                'description',
-                'status',
-                'sewingPatternId',
-                'embroideryDesignId'
-            ]
+            fields: PROJECT_FIELDS
         });
 
         await project.reload({
-            include: [SewingPattern, EmbroideryDesign]
+            include: PROJECT_INCLUDES
         });
 
         res.status(201).json(project);
@@ -75,17 +86,11 @@ router.put('/:id', async (req, res, next) => {
         }
 
         await project.update(req.body, {
-            fields: [
-                'name',
-                'description',
-                'status',
-                'sewingPatternId',
-                'embroideryDesignId'
-            ]
+            fields: PROJECT_FIELDS
         });
 
         await project.reload({
-            include: [SewingPattern, EmbroideryDesign]
+            include: PROJECT_INCLUDES
         });
 
         res.status(200).json(project);

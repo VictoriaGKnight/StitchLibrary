@@ -28,7 +28,7 @@ function errorHandler(error, req, res, next) {
 
     // Handle duplicate values
     if (error instanceof UniqueConstraintError) {
-        return res.status(400).json({
+        return res.status(409).json({
             error: 'A record with this value already exists.'
         });
     }

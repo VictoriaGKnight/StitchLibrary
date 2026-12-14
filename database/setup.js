@@ -8,6 +8,7 @@ const SewingPatternModel = require('./models/SewingPattern');
 const EmbroideryDesignModel = require('./models/EmbroideryDesign');
 const ProjectModel = require('./models/Project');
 const MaterialModel = require('./models/Material');
+const ProjectMaterialModel = require('./models/ProjectMaterial');
 
 // Configure the SQLite database
 const sequelize = new Sequelize({
@@ -23,6 +24,7 @@ const SewingPattern = SewingPatternModel(sequelize);
 const EmbroideryDesign = EmbroideryDesignModel(sequelize);
 const Project = ProjectModel(sequelize);
 const Material = MaterialModel(sequelize);
+const ProjectMaterial = ProjectMaterialModel(sequelize);
 
 // Sewing Pattern to Projects (one-to-many)
 SewingPattern.hasMany(Project, {
@@ -44,6 +46,23 @@ EmbroideryDesign.hasMany(Project, {
 
 Project.belongsTo(EmbroideryDesign, {
     foreignKey: 'embroideryDesignId'
+});
+
+// Many-to-many relationship between projects and materials
+Project.belongsToMany(Material, {
+    through: ProjectMaterial,
+    foreignKey: 'projectId',
+    otherKey: 'materialId',
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE'
+});
+
+Material.belongsToMany(Project, {
+    through: ProjectMaterial,
+    foreignKey: 'materialId',
+    otherKey: 'projectId',
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE'
 });
 
 // Connect to the database and create tables
@@ -70,5 +89,6 @@ module.exports = {
     EmbroideryDesign,
     Project,
     Material,
+    ProjectMaterial,
     initializeDatabase
 };

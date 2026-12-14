@@ -4,7 +4,9 @@ const {
     sequelize,
     Project,
     SewingPattern,
-    EmbroideryDesign
+    EmbroideryDesign,
+    Material,
+    ProjectMaterial,
 } = require('../database/setup');
 
 // Reset the test database before each test
@@ -192,4 +194,180 @@ describe('Project API', () => {
         expect(updatedProject.sewingPatternId).toBeNull();
     });
 
+    test('should preserve project when associated embroidery design is deleted', async () => {
+        const design = await EmbroideryDesign.create({
+            name: 'Floral Monogram',
+            category: 'Monograms',
+            fileFormat: 'PES'
+        });
+
+        const project = await Project.create({
+            name: 'Test Embroidery Project',
+            status: 'Planned',
+            embroideryDesignId: design.id
+        });
+
+        // Delete the associated embroidery design
+        const deleteResponse = await request(app)
+            .delete(`/api/designs/${design.id}`);
+
+        expect(deleteResponse.statusCode).toBe(200);
+
+        // Verify that the project still exists
+        const response = await request(app)
+            .get(`/api/projects/${project.id}`);
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.id).toBe(project.id);
+        expect(response.body.name).toBe('Test Embroidery Project');
+        expect(response.body.embroideryDesignId).toBeNull();
+        expect(response.body.EmbroideryDesign).toBeNull();
+    });
+
+    test('should associate multiple materials with a project', async () => {
+        const project = await Project.create({
+            name: 'Quilted Tote Bag'
+        });
+
+        const fabric = await Material.create({
+            name: 'Cotton Fabric',
+            category: 'Fabric',
+            quantity: 5,
+            unit: 'Yards'
+        });
+
+        const fleece = await Material.create({
+            name: 'Fusible Fleece',
+            category: 'Interfacing',
+            quantity: 3,
+            unit: 'Yards'
+        });
+
+        await project.addMaterial(fabric, {
+            through: { quantityUsed: 0.75 }
+        });
+
+        await project.addMaterial(fleece, {
+            through: { quantityUsed: 0.5 }
+        });
+
+        const response = await request(app)
+            .get(`/api/projects/${project.id}`);
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.Materials).toHaveLength(2);
+
+        const associatedFabric = response.body.Materials.find(
+            material => material.id === fabric.id
+        );
+
+        expect(associatedFabric.ProjectMaterial.quantityUsed).toBe(0.75);
+    });
+
+    test('should associate one material with multiple projects', async () => {
+        const material = await Material.create({
+            name: 'Cotton Fabric',
+            category: 'Fabric',
+            quantity: 5,
+            unit: 'Yards'
+        });
+
+        const projectOne = await Project.create({
+            name: 'Tote Bag'
+        });
+
+        const projectTwo = await Project.create({
+            name: 'Zipper Pouch'
+        });
+
+        await projectOne.addMaterial(material, {
+            through: { quantityUsed: 1 }
+        });
+
+        await projectTwo.addMaterial(material, {
+            through: { quantityUsed: 0.5 }
+        });
+
+        const projects = await material.getProjects();
+
+        expect(projects).toHaveLength(2);
+    });
+
+    test('should reject negative material usage quantities', async () => {
+        const project = await Project.create({
+            name: 'Test Project'
+        });
+
+        const material = await Material.create({
+            name: 'Cotton Fabric',
+            category: 'Fabric',
+            quantity: 5,
+            unit: 'Yards'
+        });
+
+        await expect(
+            ProjectMaterial.create({
+                projectId: project.id,
+                materialId: material.id,
+                quantityUsed: -1
+            })
+        ).rejects.toThrow();
+
+        expect(await ProjectMaterial.count()).toBe(0);
+    });
+
+    test('should preserve materials when a project is deleted', async () => {
+        const project = await Project.create({
+            name: 'Test Project'
+        });
+
+        const material = await Material.create({
+            name: 'Cotton Fabric',
+            category: 'Fabric',
+            quantity: 5,
+            unit: 'Yards'
+        });
+
+        await project.addMaterial(material, {
+            through: { quantityUsed: 1 }
+        });
+
+        const response = await request(app)
+            .delete(`/api/projects/${project.id}`);
+
+        expect(response.statusCode).toBe(200);
+
+        const existingMaterial = await Material.findByPk(material.id);
+
+        expect(existingMaterial).not.toBeNull();
+        expect(existingMaterial.quantity).toBe(5);
+        expect(await ProjectMaterial.count()).toBe(0);
+    });
+
+    test('should preserve projects when a material is deleted', async () => {
+        const project = await Project.create({
+            name: 'Test Project'
+        });
+
+        const material = await Material.create({
+            name: 'Cotton Fabric',
+            category: 'Fabric',
+            quantity: 5,
+            unit: 'Yards'
+        });
+
+        await project.addMaterial(material, {
+            through: { quantityUsed: 1 }
+        });
+
+        const response = await request(app)
+            .delete(`/api/materials/${material.id}`);
+
+        expect(response.statusCode).toBe(200);
+
+        const existingProject = await Project.findByPk(project.id);
+
+        expect(existingProject).not.toBeNull();
+        expect(await ProjectMaterial.count()).toBe(0);
+    });
 });
