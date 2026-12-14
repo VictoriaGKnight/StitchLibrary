@@ -4,6 +4,7 @@ const { User, RevokedToken } = require('../database/setup');
 const jwt = require('jsonwebtoken');
 const { randomUUID } = require('crypto');
 const { authenticateToken } = require('../middleware/auth');
+const { authorizeRoles } = require('../middleware/authorize');
 
 const router = express.Router();
 
@@ -190,5 +191,31 @@ router.post('/logout', authenticateToken, async (req, res, next) => {
         next(error);
     }
 });
+
+// GET /api/users - Retrieve all registered users (admin only)
+router.get(
+    '/users',
+    authenticateToken,
+    authorizeRoles('admin'),
+    async (req, res, next) => {
+        try {
+            const users = await User.findAll({
+                attributes: [
+                    'id',
+                    'name',
+                    'email',
+                    'role',
+                    'createdAt',
+                    'updatedAt'
+                ],
+                order: [['id', 'ASC']]
+            });
+
+            res.status(200).json(users);
+        } catch (error) {
+            next(error);
+        }
+    }
+);
 
 module.exports = router;

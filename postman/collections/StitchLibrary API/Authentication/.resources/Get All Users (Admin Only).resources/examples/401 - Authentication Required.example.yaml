@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/users"
+  method: GET
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "45"
+    ETag: W/"2d-o3G3zF9iPCvwAZFE1D/ZhuB36DI"
+    Date: Mon, 14 Dec 2026 16:04:48 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "error": "Authentication token is required."
+      }
+order: 3000

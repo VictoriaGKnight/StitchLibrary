@@ -81,7 +81,7 @@ userResources.forEach((resource) => {
     User.hasMany(resource, {
         foreignKey: {
             name: 'userId',
-            allowNull: true
+            allowNull: false
         },
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE'
@@ -90,7 +90,7 @@ userResources.forEach((resource) => {
     resource.belongsTo(User, {
         foreignKey: {
             name: 'userId',
-            allowNull: true
+            allowNull: false
         }
     });
 });

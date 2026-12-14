@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+examples: .resources/Get All Users (Admin Only).resources/examples
+order: 5000

@@ -1,21 +1,56 @@
+const bcrypt = require('bcrypt');
+
 const {
     sequelize,
     SewingPattern,
     EmbroideryDesign,
     Project,
-    Material
+    Material,
+    User
 } = require('./setup');
 
 // Populate the database with sample records
 async function seedDatabase() {
     try {
         // Prevent accidental seeding in production
-        if (process.env.NODE_ENV === 'production') {
-            throw new Error('Seeding is disabled in production.');
+        if (process.env.NODE_ENV !== 'development') {
+            throw new Error('Seeding is only allowed in development.');
+        }
+
+        // Prevent accidental resetting of previous databases
+        if (process.env.DB_NAME !== 'stitchlibrary-v3.db') {
+            throw new Error('Seeding requires the development v3 database.');
         }
 
         // Reset database tables
         await sequelize.sync({ force: true });
+
+        // Hash development account passwords
+        const hashedPassword = await bcrypt.hash('TestPassword123!', 12);
+
+        // Create administrator account
+        const admin = await User.create({
+            name: 'Test Administrator',
+            email: 'admin@example.com',
+            password: hashedPassword,
+            role: 'admin'
+        });
+
+        // Create first member account
+        const member = await User.create({
+            name: 'Test Member',
+            email: 'member@example.com',
+            password: hashedPassword,
+            role: 'member'
+        });
+
+        // Create second member account
+        const member2 = await User.create({
+            name: 'Second Member',
+            email: 'member2@example.com',
+            password: hashedPassword,
+            role: 'member'
+        });
 
         // Create sample sewing patterns
         const patterns = await SewingPattern.bulkCreate([
@@ -25,7 +60,8 @@ async function seedDatabase() {
                 difficulty: 'Beginner',
                 fabricRequirements: 'Cotton fabric and interfacing',
                 fileLocation: 'patterns/wristlet.pdf',
-                notes: 'Requires key fob hardware.'
+                notes: 'Requires key fob hardware.',
+                userId: member.id
             },
             {
                 name: 'Boxy Zipper Pouch',
@@ -33,7 +69,8 @@ async function seedDatabase() {
                 difficulty: 'Intermediate',
                 fabricRequirements: 'Exterior fabric, lining, and batting',
                 fileLocation: 'patterns/boxy-pouch.pdf',
-                notes: 'Use a 12-inch zipper.'
+                notes: 'Use a 12-inch zipper.',
+                userId: member.id
             },
             {
                 name: 'Quilted Tote Bag',
@@ -41,7 +78,8 @@ async function seedDatabase() {
                 difficulty: 'Intermediate',
                 fabricRequirements: 'Cotton fabric, lining, and batting',
                 fileLocation: 'patterns/tote-bag.pdf',
-                notes: 'Add reinforced straps.'
+                notes: 'Add reinforced straps.',
+                userId: member.id
             },
             {
                 name: 'Book Sleeve',
@@ -49,7 +87,8 @@ async function seedDatabase() {
                 difficulty: 'Beginner',
                 fabricRequirements: 'Cotton fabric and fusible fleece',
                 fileLocation: 'patterns/book-sleeve.pdf',
-                notes: 'Adjust dimensions for different book sizes.'
+                notes: 'Adjust dimensions for different book sizes.',
+                userId: member2.id
             }
         ], { validate: true });
 
@@ -61,7 +100,8 @@ async function seedDatabase() {
                 dimensions: '5 x 7 inches',
                 stitchCount: 8500,
                 fileFormat: 'PES',
-                fileLocation: 'designs/floral-monogram.pes'
+                fileLocation: 'designs/floral-monogram.pes',
+                userId: member.id
             },
             {
                 name: 'Christmas Bow',
@@ -69,7 +109,8 @@ async function seedDatabase() {
                 dimensions: '4 x 4 inches',
                 stitchCount: 4200,
                 fileFormat: 'PES',
-                fileLocation: 'designs/christmas-bow.pes'
+                fileLocation: 'designs/christmas-bow.pes',
+                userId: member.id
             },
             {
                 name: 'Wildflower Bouquet',
@@ -77,7 +118,8 @@ async function seedDatabase() {
                 dimensions: '5 x 7 inches',
                 stitchCount: 12500,
                 fileFormat: 'PES',
-                fileLocation: 'designs/wildflowers.pes'
+                fileLocation: 'designs/wildflowers.pes',
+                userId: member2.id
             },
             {
                 name: 'Script Alphabet',
@@ -85,7 +127,8 @@ async function seedDatabase() {
                 dimensions: '2 x 2 inches',
                 stitchCount: 1800,
                 fileFormat: 'PES',
-                fileLocation: 'designs/script-alphabet.pes'
+                fileLocation: 'designs/script-alphabet.pes',
+                userId: member2.id
             }
         ], { validate: true });
 
@@ -96,35 +139,40 @@ async function seedDatabase() {
                 description: 'Quilted tote bag with a floral monogram.',
                 status: 'In Progress',
                 sewingPatternId: patterns[2].id,
-                embroideryDesignId: designs[0].id
+                embroideryDesignId: designs[0].id,
+                userId: member.id
             },
             {
                 name: 'Christmas Tea Towel',
                 description: 'Embroidered tea towel for a Christmas gift.',
                 status: 'Planned',
                 sewingPatternId: null,
-                embroideryDesignId: designs[1].id
+                embroideryDesignId: designs[1].id,
+                userId: member.id
             },
             {
                 name: 'Matching Zipper Pouch',
                 description: 'Pink floral fabric zipper pouch.',
                 status: 'Finished',
                 sewingPatternId: patterns[1].id,
-                embroideryDesignId: null
+                embroideryDesignId: null,
+                userId: member.id
             },
             {
                 name: 'Personalized Book Sleeve',
                 description: 'Padded book sleeve with embroidered initials.',
                 status: 'Planned',
                 sewingPatternId: patterns[3].id,
-                embroideryDesignId: designs[3].id
+                embroideryDesignId: designs[3].id,
+                userId: member2.id
             },
             {
                 name: 'Sewing Room Organization',
                 description: 'Organize sewing and embroidery supplies.',
                 status: 'Planned',
                 sewingPatternId: null,
-                embroideryDesignId: null
+                embroideryDesignId: null,
+                userId: member2.id
             }
         ], { validate: true });
 
@@ -136,7 +184,8 @@ async function seedDatabase() {
                 quantity: 2.5,
                 unit: 'Yards',
                 color: 'Pink',
-                notes: 'Reserved for bags and accessories.'
+                notes: 'Reserved for bags and accessories.',
+                userId: member.id
             },
             {
                 name: 'Solid Cotton Fabric',
@@ -144,35 +193,40 @@ async function seedDatabase() {
                 quantity: 3,
                 unit: 'Yards',
                 color: 'Cream',
-                notes: 'Used for lining.'
+                notes: 'Used for lining.',
+                userId: member.id
             },
             {
                 name: 'Embroidery Thread',
                 category: 'Thread',
                 quantity: 4,
                 unit: 'Spools',
-                color: 'White'
+                color: 'White',
+                userId: member.id
             },
             {
                 name: 'Cutaway Stabilizer',
                 category: 'Stabilizer',
                 quantity: 10,
                 unit: 'Sheets',
-                color: 'White'
+                color: 'White',
+                userId: member2.id
             },
             {
                 name: '12-inch Zipper',
                 category: 'Hardware',
                 quantity: 6,
                 unit: 'Pieces',
-                color: 'Pink'
+                color: 'Pink',
+                userId: member.id
             },
             {
                 name: 'Fusible Fleece',
                 category: 'Interfacing',
                 quantity: 0.75,
                 unit: 'Yards',
-                color: 'White'
+                color: 'White',
+                userId: member2.id
             },
             {
                 name: 'Key Fob Hardware',
@@ -180,16 +234,24 @@ async function seedDatabase() {
                 quantity: 0,
                 unit: 'Pieces',
                 color: 'Silver',
-                notes: 'Needs to be restocked.'
+                notes: 'Needs to be restocked.',
+                userId: member.id
             }
         ], { validate: true });
 
         // Display a summary of inserted records
         console.log('Database seeded successfully!');
+        console.log(`Users: ${await User.count()}`);
         console.log(`Sewing Patterns: ${await SewingPattern.count()}`);
         console.log(`Embroidery Designs: ${await EmbroideryDesign.count()}`);
         console.log(`Projects: ${await Project.count()}`);
         console.log(`Materials: ${await Material.count()}`);
+
+        // Display development account information
+        console.log('\nDevelopment Accounts:');
+        console.log(`Administrator: ${admin.email}`);
+        console.log(`Member 1: ${member.email}`);
+        console.log(`Member 2: ${member2.email}`);
 
     } catch (error) {
         console.error('Database seeding failed:', error.message);

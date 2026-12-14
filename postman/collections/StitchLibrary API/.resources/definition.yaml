@@ -46,3 +46,7 @@ variables:
   - key: baseURL
     value: ""
     disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"

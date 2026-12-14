@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/users"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "468"
+    ETag: W/"1d4-wdgCrQk0YUKGnl4bOY0noXeyL+Q"
+    Date: Mon, 14 Dec 2026 16:02:45 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "name": "Test Administrator",
+          "email": "admin@example.com",
+          "role": "admin",
+          "createdAt": "2026-12-14T15:51:12.628Z",
+          "updatedAt": "2026-12-14T15:51:12.628Z"
+        },
+        {
+          "id": 2,
+          "name": "Test Member",
+          "email": "member@example.com",
+          "role": "member",
+          "createdAt": "2026-12-14T15:51:12.657Z",
+          "updatedAt": "2026-12-14T15:51:12.657Z"
+        },
+        {
+          "id": 3,
+          "name": "Second Member",
+          "email": "member2@example.com",
+          "role": "member",
+          "createdAt": "2026-12-14T15:51:12.667Z",
+          "updatedAt": "2026-12-14T15:51:12.667Z"
+        }
+      ]
+order: 1000
