@@ -12,14 +12,31 @@ const ProjectMaterialModel = require('./models/ProjectMaterial');
 const UserModel = require('./models/User');
 const RevokedTokenModel = require('./models/RevokedToken');
 
-// Configure the SQLite database
-const sequelize = new Sequelize({
-    dialect: 'sqlite',
-    storage: process.env.NODE_ENV === 'test'
-        ? ':memory:'
-        : path.join(__dirname, process.env.DB_NAME || 'stitchlibrary.db'),
-    logging: false
-});
+// Determine the current application environment
+const isProduction = process.env.NODE_ENV === 'production';
+const isTest = process.env.NODE_ENV === 'test';
+
+// Require a database connection URL in production
+if (isProduction && !process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is required in production.');
+}
+
+// Configure Sequelize based on the application environment
+const sequelize = isProduction
+    ? new Sequelize(process.env.DATABASE_URL, {
+        dialect: 'postgres',
+        logging: false
+    })
+    : new Sequelize({
+        dialect: 'sqlite',
+        storage: isTest
+            ? ':memory:'
+            : path.join(
+                __dirname,
+                process.env.DB_NAME || 'stitchlibrary.db'
+            ),
+        logging: false
+    });
 
 // Initialize models
 const SewingPattern = SewingPatternModel(sequelize);
