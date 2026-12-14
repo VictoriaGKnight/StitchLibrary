@@ -1,5 +1,18 @@
 $kind: http-request
 url: "{{baseUrl}}/api/patterns"
 method: GET
+queryParams:
+  - key: search
+    value: tote
+    disabled: true
+    description: Case-insensitive partial name search
+  - key: category
+    value: Bags
+    disabled: true
+    description: Filter by category
+  - key: difficulty
+    value: Beginner
+    disabled: true
+    description: Filter by difficulty
 examples: ./.resources/Get All Sewing Patterns.resources/examples
 order: 1000

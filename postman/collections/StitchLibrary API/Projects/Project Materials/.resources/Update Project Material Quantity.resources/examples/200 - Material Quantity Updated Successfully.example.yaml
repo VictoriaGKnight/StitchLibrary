@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/projects/1/materials/1"
+  method: PUT
+  body:
+    type: json
+    content: "{\r\n    \"quantityUsed\": 2\r\n}"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "125"
+    ETag: W/"7d-QAdlAQTBMEF29b2PJwfh109mtMo"
+    Date: Mon, 14 Dec 2026 17:27:21 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "projectId": 1,
+        "materialId": 1,
+        "quantityUsed": 2,
+        "createdAt": "2026-12-14T17:26:01.477Z",
+        "updatedAt": "2026-12-14T17:27:21.645Z"
+      }
+order: 1000

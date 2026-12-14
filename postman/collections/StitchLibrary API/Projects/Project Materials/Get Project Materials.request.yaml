@@ -1,0 +1,6 @@
+$kind: http-request
+description: Retrieves all materials associated with a specified project, including the quantity used for each material. Requires JWT authentication. Members can access their own projects, while administrators can access any project.
+url: "{{baseUrl}}/api/projects/1/materials"
+method: GET
+examples: .resources/Get Project Materials.resources/examples
+order: 1000

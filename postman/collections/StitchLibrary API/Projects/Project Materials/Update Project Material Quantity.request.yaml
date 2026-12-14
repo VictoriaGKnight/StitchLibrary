@@ -1,0 +1,9 @@
+$kind: http-request
+description: Updates the quantity used for an existing project-material assignment. Requires JWT authentication and permission to access the project. This operation does not change the material's inventory quantity.
+url: "{{baseUrl}}/api/projects/1/materials/1"
+method: PUT
+body:
+  type: json
+  content: "{\r\n    \"quantityUsed\": 2\r\n}"
+examples: .resources/Update Project Material Quantity.resources/examples
+order: 3000

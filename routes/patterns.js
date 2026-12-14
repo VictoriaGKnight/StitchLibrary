@@ -6,12 +6,17 @@ const {
     canAccessResource,
     getOwnershipFilter
 } = require('../middleware/authorize');
+const { buildQueryFilters } = require('../utils/queryFilters');
+const { validateId } = require('../middleware/validateId');
 
 const router = express.Router();
 
 // Require authentication and an authorized role for all pattern endpoints
 router.use(authenticateToken);
 router.use(authorizeRoles('member', 'admin'));
+
+// Validate resource ID parameters
+router.param('id', validateId);
 
 // Fields accepted when creating or updating sewing patterns
 const PATTERN_FIELDS = [
@@ -23,11 +28,20 @@ const PATTERN_FIELDS = [
     'notes'
 ];
 
-// GET all sewing patterns
+// GET all sewing patterns with optional search and filtering
 router.get('/', async (req, res, next) => {
     try {
+        const filters = buildQueryFilters(
+            req.query,
+            ['category', 'difficulty'],
+            ['name']
+        );
+
         const patterns = await SewingPattern.findAll({
-            where: getOwnershipFilter(req.user),
+            where: {
+                ...getOwnershipFilter(req.user),
+                ...filters
+            },
             order: [['id', 'ASC']]
         });
 

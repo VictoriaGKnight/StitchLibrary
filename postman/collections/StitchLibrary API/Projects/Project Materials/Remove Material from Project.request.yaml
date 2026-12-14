@@ -1,0 +1,6 @@
+$kind: http-request
+description: Removes the association between a project and a material without deleting either original record or changing inventory quantities. Requires JWT authentication and permission to access the project.
+url: "{{baseUrl}}/api/projects/1/materials/1"
+method: DELETE
+examples: .resources/Remove Material from Project.resources/examples
+order: 4000

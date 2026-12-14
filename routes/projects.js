@@ -5,7 +5,8 @@ const {
     Project,
     SewingPattern,
     EmbroideryDesign,
-    Material
+    Material,
+    ProjectMaterial
 } = require('../database/setup');
 
 const { authenticateToken } = require('../middleware/auth');
@@ -14,10 +15,16 @@ const {
     canAccessResource,
     getOwnershipFilter
 } = require('../middleware/authorize');
+const { buildQueryFilters } = require('../utils/queryFilters');
+const { validateId } = require('../middleware/validateId');
 
 // Require authentication and an authorized role for all project endpoints
 router.use(authenticateToken);
 router.use(authorizeRoles('member', 'admin'));
+
+// Validate project and material ID parameters
+router.param('id', validateId);
+router.param('materialId', validateId);
 
 // Fields accepted when creating or updating projects
 const PROJECT_FIELDS = [
@@ -64,7 +71,9 @@ async function validateProjectRelationships(data, ownerId) {
         }
 
         // Validate the referenced resource ID
-        if (!Number.isInteger(resourceId) || resourceId <= 0) {
+        if (!Number.isInteger(resourceId) ||
+            resourceId <= 0 ||
+            resourceId > 2147483647) {
             return {
                 status: 400,
                 error: `${relationship.field} must be a positive integer or null.`
@@ -93,11 +102,48 @@ async function validateProjectRelationships(data, ownerId) {
     return null;
 }
 
-// GET all projects with associated patterns and designs
+// Validate the quantity of material used
+function isValidQuantityUsed(quantityUsed) {
+    return typeof quantityUsed === 'number' &&
+        Number.isFinite(quantityUsed) &&
+        quantityUsed >= 0.000001;
+}
+
+// Retrieve a project and verify access permissions
+async function getAuthorizedProject(projectId, user) {
+    const project = await Project.findByPk(projectId);
+
+    if (!project) {
+        return {
+            status: 404,
+            error: 'Project not found.'
+        };
+    }
+
+    if (!canAccessResource(user, project)) {
+        return {
+            status: 403,
+            error: 'You do not have permission to access this project.'
+        };
+    }
+
+    return { project };
+}
+
+// GET all projects with associated resources and optional search and filtering
 router.get('/', async (req, res, next) => {
     try {
+        const filters = buildQueryFilters(
+            req.query,
+            ['status'],
+            ['Project.name']
+        );
+
         const projects = await Project.findAll({
-            where: getOwnershipFilter(req.user),
+            where: {
+                ...getOwnershipFilter(req.user),
+                ...filters
+            },
             include: PROJECT_INCLUDES,
             order: [['id', 'ASC']]
         });
@@ -227,6 +273,188 @@ router.delete('/:id', async (req, res, next) => {
 
         res.status(200).json({
             message: 'Project deleted successfully.'
+        });
+    } catch (error) {
+        next(error);
+    }
+});
+
+// GET all materials assigned to a project
+router.get('/:id/materials', async (req, res, next) => {
+    try {
+        const result = await getAuthorizedProject(
+            req.params.id,
+            req.user
+        );
+
+        if (result.error) {
+            return res.status(result.status).json({
+                error: result.error
+            });
+        }
+
+        const materials = await result.project.getMaterials({
+            joinTableAttributes: ['quantityUsed'],
+            order: [['id', 'ASC']]
+        });
+
+        res.status(200).json(materials);
+    } catch (error) {
+        next(error);
+    }
+});
+
+// POST assign a material to a project
+router.post('/:id/materials', async (req, res, next) => {
+    try {
+        const result = await getAuthorizedProject(
+            req.params.id,
+            req.user
+        );
+
+        if (result.error) {
+            return res.status(result.status).json({
+                error: result.error
+            });
+        }
+
+        const project = result.project;
+        const { materialId, quantityUsed } = req.body || {};
+
+        // Validate the material ID
+        if (!Number.isInteger(materialId) ||
+            materialId <= 0 ||
+            materialId > 2147483647) {
+            return res.status(400).json({
+                error: 'Material ID must be a positive integer.'
+            });
+        }
+
+        // Validate the quantity used
+        if (!isValidQuantityUsed(quantityUsed)) {
+            return res.status(400).json({
+                error: 'Quantity used must be a number of at least 0.000001.'
+            });
+        }
+
+        const material = await Material.findByPk(materialId);
+
+        if (!material) {
+            return res.status(404).json({
+                error: 'Material not found.'
+            });
+        }
+
+        // Verify that the material belongs to the project's owner
+        if (material.userId !== project.userId) {
+            return res.status(403).json({
+                error: 'The material must belong to the project\'s owner.'
+            });
+        }
+
+        // Prevent duplicate material assignments
+        const existingAssignment = await ProjectMaterial.findOne({
+            where: {
+                projectId: project.id,
+                materialId: material.id
+            }
+        });
+
+        if (existingAssignment) {
+            return res.status(409).json({
+                error: 'This material is already assigned to the project.'
+            });
+        }
+
+        const assignment = await ProjectMaterial.create({
+            projectId: project.id,
+            materialId: material.id,
+            quantityUsed
+        });
+
+        res.status(201).json(assignment);
+    } catch (error) {
+        next(error);
+    }
+});
+
+// PUT update the quantity of material used in a project
+router.put('/:id/materials/:materialId', async (req, res, next) => {
+    try {
+        const result = await getAuthorizedProject(
+            req.params.id,
+            req.user
+        );
+
+        if (result.error) {
+            return res.status(result.status).json({
+                error: result.error
+            });
+        }
+
+        const { quantityUsed } = req.body || {};
+
+        // Validate the quantity used
+        if (!isValidQuantityUsed(quantityUsed)) {
+            return res.status(400).json({
+                error: 'Quantity used must be a number of at least 0.000001.'
+            });
+        }
+
+        const assignment = await ProjectMaterial.findOne({
+            where: {
+                projectId: result.project.id,
+                materialId: req.params.materialId
+            }
+        });
+
+        if (!assignment) {
+            return res.status(404).json({
+                error: 'Material assignment not found.'
+            });
+        }
+
+        await assignment.update({
+            quantityUsed
+        });
+
+        res.status(200).json(assignment);
+    } catch (error) {
+        next(error);
+    }
+});
+
+// DELETE remove a material from a project
+router.delete('/:id/materials/:materialId', async (req, res, next) => {
+    try {
+        const result = await getAuthorizedProject(
+            req.params.id,
+            req.user
+        );
+
+        if (result.error) {
+            return res.status(result.status).json({
+                error: result.error
+            });
+        }
+
+        const assignment = await ProjectMaterial.findOne({
+            where: {
+                projectId: result.project.id,
+                materialId: req.params.materialId
+            }
+        });
+
+        if (!assignment) {
+            return res.status(404).json({
+                error: 'Material assignment not found.'
+            });
+        }
+
+        await assignment.destroy();
+
+        res.status(200).json({
+            message: 'Material removed from project successfully.'
         });
     } catch (error) {
         next(error);

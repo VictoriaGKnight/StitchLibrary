@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/projects/1/materials"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "278"
+    ETag: W/"116-QC8yeOmCFpVUaVIQFbRwq4NbOXk"
+    Date: Mon, 14 Dec 2026 17:26:31 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "name": "Floral Cotton Fabric",
+          "category": "Fabric",
+          "quantity": 2.5,
+          "unit": "Yards",
+          "color": "Pink",
+          "notes": "Reserved for bags and accessories.",
+          "createdAt": "2026-12-14T15:51:12.714Z",
+          "updatedAt": "2026-12-14T15:51:12.714Z",
+          "userId": 2,
+          "ProjectMaterial": {
+            "quantityUsed": 1.5
+          }
+        }
+      ]
+order: 1000

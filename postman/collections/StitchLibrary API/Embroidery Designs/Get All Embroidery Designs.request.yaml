@@ -1,5 +1,18 @@
 $kind: http-request
 url: "{{baseUrl}}/api/designs"
 method: GET
+queryParams:
+  - key: search
+    value: floral
+    disabled: true
+    description: Case-insensitive partial name search
+  - key: category
+    value: Monograms
+    disabled: true
+    description: Filter by category
+  - key: fileFormat
+    value: PES
+    disabled: true
+    description: Filter by embroidery file format
 examples: ./.resources/Get All Embroidery Designs.resources/examples
 order: 1000

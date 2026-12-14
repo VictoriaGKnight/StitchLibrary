@@ -6,12 +6,17 @@ const {
     canAccessResource,
     getOwnershipFilter
 } = require('../middleware/authorize');
+const { buildQueryFilters } = require('../utils/queryFilters');
+const { validateId } = require('../middleware/validateId');
 
 const router = express.Router();
 
 // Require authentication and an authorized role for all design endpoints
 router.use(authenticateToken);
 router.use(authorizeRoles('member', 'admin'));
+
+// Validate resource ID parameters
+router.param('id', validateId);
 
 // Fields accepted when creating or updating embroidery designs
 const DESIGN_FIELDS = [
@@ -23,11 +28,20 @@ const DESIGN_FIELDS = [
     'fileLocation'
 ];
 
-// GET all embroidery designs
+// GET all embroidery designs with optional search and filtering
 router.get('/', async (req, res, next) => {
     try {
+        const filters = buildQueryFilters(
+            req.query,
+            ['category', 'fileFormat'],
+            ['name']
+        );
+
         const designs = await EmbroideryDesign.findAll({
-            where: getOwnershipFilter(req.user),
+            where: {
+                ...getOwnershipFilter(req.user),
+                ...filters
+            },
             order: [['id', 'ASC']]
         });
 

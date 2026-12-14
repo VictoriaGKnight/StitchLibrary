@@ -1,5 +1,14 @@
 $kind: http-request
 url: "{{baseUrl}}/api/projects"
 method: GET
+queryParams:
+  - key: search
+    value: tote
+    disabled: true
+    description: Case-insensitive partial name search
+  - key: status
+    value: In Progress
+    disabled: true
+    description: Filter by Planned, In Progress, or Finished
 examples: ./.resources/Get All Projects.resources/examples
 order: 1000

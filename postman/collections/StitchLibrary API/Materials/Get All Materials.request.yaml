@@ -1,5 +1,18 @@
 $kind: http-request
 url: "{{baseUrl}}/api/materials"
 method: GET
+queryParams:
+  - key: search
+    value: cotton
+    disabled: true
+    description: Case-insensitive partial name search
+  - key: category
+    value: Fabric
+    disabled: true
+    description: Filter by category
+  - key: stock
+    value: in-stock
+    disabled: true
+    description: Filter by in-stock or out-of-stock
 examples: ./.resources/Get All Materials.resources/examples
 order: 1000

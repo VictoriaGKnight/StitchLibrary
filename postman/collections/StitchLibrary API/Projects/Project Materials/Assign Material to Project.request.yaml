@@ -1,0 +1,15 @@
+$kind: http-request
+description: Associates an existing material with a project and records the quantity used. The material must belong to the project's owner. Quantity used must be a number of at least 0.000001. Duplicate assignments return 409 Conflict. Inventory quantities are not automatically deducted.
+url: "{{baseUrl}}/api/projects/1/materials"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"materialId\": 1,\r
+
+    \    \"quantityUsed\": 1.5\r
+
+    }"
+examples: .resources/Assign Material to Project.resources/examples
+order: 2000

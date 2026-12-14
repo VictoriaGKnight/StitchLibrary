@@ -4,29 +4,27 @@ const {
     UniqueConstraintError
 } = require('sequelize');
 
-// Centralized error-handling middleware
+// Centralized error handling middleware
 function errorHandler(error, req, res, next) {
-
-    // Allow Express to handle errors if a response has already started
     if (res.headersSent) {
         return next(error);
     }
 
-    // Handle invalid JSON request bodies
+    // Handle invalid JSON
     if (error.type === 'entity.parse.failed') {
         return res.status(400).json({
             error: 'Invalid JSON in request body.'
         });
     }
 
-    // Handle invalid foreign key references
+    // Handle invalid database relationships
     if (error instanceof ForeignKeyConstraintError) {
         return res.status(400).json({
-            error: 'The referenced sewing pattern or embroidery design does not exist.'
+            error: 'A referenced resource does not exist or the operation violates a database relationship.'
         });
     }
 
-    // Handle duplicate values
+    // Handle duplicate records
     if (error instanceof UniqueConstraintError) {
         return res.status(409).json({
             error: 'A record with this value already exists.'
@@ -37,24 +35,23 @@ function errorHandler(error, req, res, next) {
     if (error instanceof ValidationError) {
         return res.status(400).json({
             error: 'Validation failed.',
-            details: error.errors.map((item) => ({
+            details: error.errors.map(item => ({
                 field: item.path,
                 message: item.message
             }))
         });
     }
 
-    // Handle other client request errors
+    // Handle other client errors
     if (error.status >= 400 && error.status < 500) {
         return res.status(error.status).json({
             error: error.message
         });
     }
 
-    // Log unexpected errors for debugging
+    // Handle unexpected server errors
     console.error('Server error:', error);
 
-    // Return a generic response for unexpected errors
     res.status(500).json({
         error: 'Internal server error.'
     });
