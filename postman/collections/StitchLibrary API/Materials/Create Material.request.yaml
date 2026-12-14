@@ -18,5 +18,5 @@ body:
     \    \"notes\": \"Purchased for upcoming sewing projects.\"\r
 
     }"
-examples: .resources/Create Material.resources/examples
+examples: ./.resources/Create Material.resources/examples
 order: 3000

@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/profile"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "152"
+    ETag: W/"98-5DsQhkcUTigrKN+VmrVsHTveIvQ"
+    Date: Mon, 14 Dec 2026 15:10:46 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "name": "Test Member",
+        "email": "member@example.com",
+        "role": "member",
+        "createdAt": "2026-12-14T14:52:37.682Z",
+        "updatedAt": "2026-12-14T14:52:37.682Z"
+      }
+order: 1000

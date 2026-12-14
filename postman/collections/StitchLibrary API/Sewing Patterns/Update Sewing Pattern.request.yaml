@@ -12,5 +12,5 @@ body:
     \    \"notes\": \"Updated design with a lined interior\"\r
 
     }"
-examples: .resources/Update Sewing Pattern.resources/examples
+examples: ./.resources/Update Sewing Pattern.resources/examples
 order: 4000

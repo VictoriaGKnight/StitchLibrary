@@ -1,7 +1,5 @@
 $kind: collection
 description: |-
-  StartFragment
-
   StitchLibrary is a RESTful API designed to help sewing and embroidery enthusiasts organize their sewing patterns, embroidery designs, projects, and material inventory.
 
   The API is built using Node.js, Express, Sequelize, and SQLite.
@@ -44,8 +42,7 @@ description: |-
   - 404 Not Found — Resource or endpoint does not exist
       
   - 500 Internal Server Error — Unexpected server error
-      
-
-  EndFragment
 variables:
-  baseURL: ""
+  - key: baseURL
+    value: ""
+    disabled: true

@@ -9,6 +9,8 @@ const EmbroideryDesignModel = require('./models/EmbroideryDesign');
 const ProjectModel = require('./models/Project');
 const MaterialModel = require('./models/Material');
 const ProjectMaterialModel = require('./models/ProjectMaterial');
+const UserModel = require('./models/User');
+const RevokedTokenModel = require('./models/RevokedToken');
 
 // Configure the SQLite database
 const sequelize = new Sequelize({
@@ -25,6 +27,8 @@ const EmbroideryDesign = EmbroideryDesignModel(sequelize);
 const Project = ProjectModel(sequelize);
 const Material = MaterialModel(sequelize);
 const ProjectMaterial = ProjectMaterialModel(sequelize);
+const User = UserModel(sequelize);
+const RevokedToken = RevokedTokenModel(sequelize);
 
 // Sewing Pattern to Projects (one-to-many)
 SewingPattern.hasMany(Project, {
@@ -65,6 +69,32 @@ Material.belongsToMany(Project, {
     onUpdate: 'CASCADE'
 });
 
+// One-to-many relationships between users and their resources
+const userResources = [
+    SewingPattern,
+    EmbroideryDesign,
+    Project,
+    Material
+];
+
+userResources.forEach((resource) => {
+    User.hasMany(resource, {
+        foreignKey: {
+            name: 'userId',
+            allowNull: true
+        },
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE'
+    });
+
+    resource.belongsTo(User, {
+        foreignKey: {
+            name: 'userId',
+            allowNull: true
+        }
+    });
+});
+
 // Connect to the database and create tables
 async function initializeDatabase() {
     await sequelize.authenticate();
@@ -90,5 +120,7 @@ module.exports = {
     Project,
     Material,
     ProjectMaterial,
+    User,
+    RevokedToken,
     initializeDatabase
 };

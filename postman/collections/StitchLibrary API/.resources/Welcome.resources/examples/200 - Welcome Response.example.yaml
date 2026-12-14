@@ -1,5 +1,4 @@
 $kind: http-example
-name: 200 - Welcome Response
 request:
   url: "{{baseURL}}"
   method: GET
@@ -28,4 +27,4 @@ response:
           "materials": "/api/materials"
         }
       }
-order: 2000
+order: 1000

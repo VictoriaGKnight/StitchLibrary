@@ -18,5 +18,5 @@ body:
     \    \"notes\": \"Reusable fabric gift bag with ribbon closure\"\r
 
     }"
-examples: .resources/Create Sewing Pattern.resources/examples
+examples: ./.resources/Create Sewing Pattern.resources/examples
 order: 3000

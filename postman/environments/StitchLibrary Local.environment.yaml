@@ -1,0 +1,6 @@
+name: StitchLibrary Local
+values:
+  - key: baseUrl
+    value: ''
+  - key: token
+    value: ''

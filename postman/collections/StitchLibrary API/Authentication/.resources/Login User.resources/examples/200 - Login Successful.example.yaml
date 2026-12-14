@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/login"
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \    \"email\": \"member@example.com\",\r
+
+      \    \"password\": \"TestPassword123!\"\r
+
+      }"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Access-Control-Allow-Origin: "*"
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "343"
+    ETag: W/"157-a3o+unxjGtvZ5lf4eLjDgl5mF1E"
+    Date: Mon, 14 Dec 2026 14:57:13 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Login successful.",
+        "token": "<JWT_ACCESS_TOKEN>",
+        "user": {
+          "id": 1,
+          "name": "Test Member",
+          "email": "member@example.com",
+          "role": "member"
+        }
+      }
+order: 1000

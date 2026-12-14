@@ -11,6 +11,7 @@ const patternRoutes = require('./routes/patterns');
 const designRoutes = require('./routes/designs');
 const projectRoutes = require('./routes/projects');
 const materialRoutes = require('./routes/materials');
+const authRoutes = require('./routes/auth');
 
 // Initialize Express
 const app = express();
@@ -40,10 +41,12 @@ app.use('/api/patterns', patternRoutes);
 app.use('/api/designs', designRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/materials', materialRoutes);
+app.use('/api', authRoutes);
 
 // Register error handling middleware
-app.use(errorHandler);
 app.use(notFound);
+app.use(errorHandler);
+
 
 // Initialize the database before starting the server
 async function startServer() {

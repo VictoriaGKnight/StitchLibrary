@@ -10,5 +10,5 @@ body:
     \    \"notes\": \"Used 1.25 yards for a sewing project.\"\r
 
     }"
-examples: .resources/Update Material.resources/examples
+examples: ./.resources/Update Material.resources/examples
 order: 4000

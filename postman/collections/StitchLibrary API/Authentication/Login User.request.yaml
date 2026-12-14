@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"member@example.com\",\r
+
+    \    \"password\": \"TestPassword123!\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 200) {\r
+
+      \    const response = pm.response.json();\r
+
+      \r
+
+      \    if (response.token) {\r
+
+      \        pm.environment.set(\"token\", response.token);\r
+
+      \    }\r
+
+      }"
+    language: text/javascript
+examples: .resources/Login User.resources/examples
+order: 2000

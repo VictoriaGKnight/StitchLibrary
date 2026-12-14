@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/logout"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+examples: .resources/Loggout User.resources/examples
+order: 4000

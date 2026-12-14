@@ -16,5 +16,5 @@ body:
     \    \"embroideryDesignId\": 1\r
 
     }"
-examples: .resources/Create Project.resources/examples
+examples: ./.resources/Create Project.resources/examples
 order: 3000

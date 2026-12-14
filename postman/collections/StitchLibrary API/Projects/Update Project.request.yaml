@@ -10,5 +10,5 @@ body:
     \    \"description\": \"Fabric has been cut and embroidery is in progress.\"\r
 
     }"
-examples: .resources/Update Project.resources/examples
+examples: ./.resources/Update Project.resources/examples
 order: 4000

@@ -18,5 +18,5 @@ body:
     \    \"fileLocation\": \"designs/vintage-floral-bow.pes\"\r
 
     }"
-examples: .resources/Create Embroidery Design.resources/examples
+examples: ./.resources/Create Embroidery Design.resources/examples
 order: 3000
