@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseURL}}/api/projects/6"
+  url: "{{baseUrl}}/api/projects/6"
   method: PUT
   body:
     type: json

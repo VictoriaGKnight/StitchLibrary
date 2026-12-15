@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseURL}}/api/designs/1"
+  url: "{{baseUrl}}/api/designs/1"
   method: GET
 response:
   statusCode: 200

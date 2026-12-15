@@ -1,0 +1,65 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}"
+  method: GET
+response:
+  statusCode: 200
+  statusText: ""
+  headers:
+    :status: "200"
+    date: Tue, 15 Dec 2026 01:26:19 GMT
+    content-type: application/json; charset=utf-8
+    content-length: "440"
+    access-control-allow-origin: "*"
+    content-encoding: br
+    etag: W/"3ac-8eCTfQ1dujYyPiHGFcZGhF5dfZs"
+    rndr-id: 9b4e0d51-8fa5-4b72
+    server: cloudflare
+    vary: Accept-Encoding
+    x-powered-by: Express
+    x-render-origin-server: Render
+    cf-cache-status: DYNAMIC
+    cf-ray: a6a1a8868fca5f08-ATL
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Welcome to the StitchLibrary API!",
+        "version": "2.0.0",
+        "description": "A RESTful API for managing sewing patterns, embroidery designs, projects, and material inventory.",
+        "endpoints": {
+          "authentication": {
+            "register": "POST /api/register",
+            "login": "POST /api/login",
+            "profile": "GET /api/profile",
+            "logout": "POST /api/logout"
+          },
+          "administration": {
+            "users": "GET /api/users"
+          },
+          "resources": {
+            "patterns": "/api/patterns",
+            "designs": "/api/designs",
+            "projects": "/api/projects",
+            "materials": "/api/materials"
+          },
+          "projectMaterials": {
+            "retrieve": "GET /api/projects/:id/materials",
+            "assign": "POST /api/projects/:id/materials",
+            "update": "PUT /api/projects/:id/materials/:materialId",
+            "remove": "DELETE /api/projects/:id/materials/:materialId"
+          }
+        },
+        "authentication": {
+          "type": "Bearer JWT",
+          "header": "Authorization: Bearer <token>",
+          "publicEndpoints": [
+            "GET /",
+            "POST /api/register",
+            "POST /api/login"
+          ]
+        },
+        "documentation": "https://documenter.getpostman.com/view/60184128/2sBYPy1qsV"
+      }
+order: 2000

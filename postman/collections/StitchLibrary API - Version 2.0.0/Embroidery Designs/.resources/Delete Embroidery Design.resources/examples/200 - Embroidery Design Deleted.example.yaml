@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseURL}}/api/designs/5"
+  url: "{{baseUrl}}/api/designs/5"
   method: DELETE
 response:
   statusCode: 200
