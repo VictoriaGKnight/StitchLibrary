@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseURL}}/api/projects/6"
+url: "{{baseUrl}}/api/projects/1"
 method: PUT
 body:
   type: json
@@ -7,7 +7,7 @@ body:
 
     \    \"status\": \"In Progress\",\r
 
-    \    \"description\": \"Fabric has been cut and embroidery is in progress.\"\r
+    \    \"description\": \"Fabric selected and cut. Ready to begin quilting and embroidery.\"\r
 
     }"
 examples: ./.resources/Update Project.resources/examples

@@ -1,0 +1,16 @@
+name: StitchLibrary Production
+values:
+  - key: baseUrl
+    value: ''
+  - key: token
+    secret: true
+  - key: loginEmail
+    value: ''
+  - key: loginPassword
+    secret: true
+  - key: registerName
+    value: ''
+  - key: registerEmail
+    value: ''
+  - key: registerPassword
+    secret: true

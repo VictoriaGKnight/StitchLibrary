@@ -8,7 +8,7 @@ body:
 
     \    \"materialId\": 1,\r
 
-    \    \"quantityUsed\": 1.5\r
+    \    \"quantityUsed\": 2\r
 
     }"
 examples: .resources/Assign Material to Project.resources/examples

@@ -1,0 +1,117 @@
+$kind: collection
+description: |-
+  StitchLibrary is a RESTful API designed to help sewing and embroidery enthusiasts organize sewing patterns, embroidery designs, projects, and material inventory in one centralized system.
+
+  ## Features
+
+  - Full CRUD operations for four primary resources
+      
+  - User registration, login, profile retrieval, and logout
+      
+  - JWT authentication and secure password hashing
+      
+  - Role-based authorization and resource ownership
+      
+  - Search and filtering
+      
+  - Many-to-many project-material relationships with quantity tracking
+      
+  - Input validation and centralized error handling
+      
+  - 332 passing automated tests
+      
+  - Production deployment using Render and PostgreSQL
+      
+
+  ## Base URLs
+
+  - Production: [https://stitchlibrary.onrender.com](https://stitchlibrary.onrender.com)
+      
+  - Local Development: [http://localhost:3000](http://localhost:3000)
+      
+
+  ## Getting Started
+
+  1. Configure the `baseUrl` environment variable.
+      
+  2. Register a member account using the Register endpoint.
+      
+  3. Configure your private login credentials.
+      
+  4. Send the Login request to obtain a JWT.
+      
+  5. The login post-response script automatically stores the token in the selected environment.
+      
+  6. Use the protected endpoints to manage your resources.
+      
+
+  ## Authentication
+
+  Protected endpoints require a Bearer JWT in the Authorization header.
+
+  The Welcome, Register, and Login endpoints are public. All other endpoints require authentication.
+
+  Logging out revokes the current token. Log in again to obtain a new token.
+
+  ## User Roles
+
+  **Member:** Can create, retrieve, update, and delete their own resources.
+
+  **Administrator:** Can access and manage resources belonging to all users and retrieve the registered user list.
+
+  Public registration creates member accounts only. Associated patterns, designs, and materials must belong to the project's owner.
+
+  ## Search and Filtering
+
+  All four primary resource collection endpoints support case-insensitive name searching and resource-specific filters. Multiple filters can be combined.
+
+  ## Project-Material Relationships
+
+  Projects can be associated with multiple materials, with a separate quantity used recorded for each assignment. Assigning or removing a material does not automatically modify inventory quantities.
+
+  ## HTTP Status Codes
+
+  | Status | Description |
+  | --- | --- |
+  | 200 OK | Successful request |
+  | 201 Created | Resource successfully created |
+  | 400 Bad Request | Invalid input or request |
+  | 401 Unauthorized | Missing or invalid authentication |
+  | 403 Forbidden | Insufficient permissions |
+  | 404 Not Found | Resource or endpoint not found |
+  | 409 Conflict | Duplicate record or assignment |
+  | 500 Internal Server Error | Unexpected server error |
+
+  ## Additional Resources
+
+  - [Live API](https://stitchlibrary.onrender.com/)
+      
+  - [GitHub Repository and README](https://github.com/VictoriaGKnight/StitchLibrary)
+      
+
+  ## Author
+
+  Victoria Knight
+variables:
+  - key: baseUrl
+    value: ""
+    disabled: true
+  - key: loginEmail
+    value: ""
+    disabled: false
+  - key: loginPassword
+    value: ""
+    disabled: false
+  - key: registerName
+    value: ""
+    disabled: false
+  - key: registerEmail
+    value: ""
+    disabled: false
+  - key: registerPassword
+    value: ""
+    disabled: false
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"

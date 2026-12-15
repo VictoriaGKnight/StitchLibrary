@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/designs/1"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"dimensions\": \"5 x 7 inches\",\r
+
+    \    \"stitchCount\": 10500\r
+
+    }"
+examples: ./.resources/Update Embroidery Design.resources/examples
+order: 4000

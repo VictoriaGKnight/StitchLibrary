@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/patterns"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Quilted Floral Tote Bag\",\r
+
+    \    \"category\": \"Bags\",\r
+
+    \    \"difficulty\": \"Intermediate\",\r
+
+    \    \"fabricRequirements\": \"1 yard of cotton fabric and 1 yard of batting\",\r
+
+    \    \"fileLocation\": \"patterns/floral-tote.pdf\",\r
+
+    \    \"notes\": \"Includes an interior pocket and quilted exterior.\"\r
+
+    }"
+examples: ./.resources/Create Sewing Pattern.resources/examples
+order: 3000

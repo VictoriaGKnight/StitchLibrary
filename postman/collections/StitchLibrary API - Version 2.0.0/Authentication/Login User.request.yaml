@@ -5,11 +5,13 @@ body:
   type: json
   content: "{\r
 
-    \    \"email\": \"member@example.com\",\r
+    \    \"email\": \"{{loginEmail}}\",\r
 
-    \    \"password\": \"TestPassword123!\"\r
+    \    \"password\": \"{{loginPassword}}\"\r
 
     }"
+auth:
+  type: noauth
 scripts:
   - type: afterResponse
     code: "if (pm.response.code === 200) {\r

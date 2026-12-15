@@ -1,21 +1,21 @@
 $kind: http-request
-url: "{{baseURL}}/api/materials"
+url: "{{baseUrl}}/api/materials"
 method: POST
 body:
   type: json
   content: "{\r
 
-    \    \"name\": \"Vintage Floral Cotton\",\r
+    \    \"name\": \"Floral Cotton Fabric\",\r
 
     \    \"category\": \"Fabric\",\r
 
-    \    \"quantity\": 3.5,\r
+    \    \"quantity\": 5,\r
 
     \    \"unit\": \"Yards\",\r
 
-    \    \"color\": \"Pink and Cream\",\r
+    \    \"color\": \"Pink\",\r
 
-    \    \"notes\": \"Purchased for upcoming sewing projects.\"\r
+    \    \"notes\": \"Cotton fabric for quilted sewing projects.\"\r
 
     }"
 examples: ./.resources/Create Material.resources/examples

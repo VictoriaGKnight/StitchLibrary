@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseURL}}/api/materials/8"
+url: "{{baseUrl}}/api/materials/2"
 method: DELETE
 examples: ./.resources/Delete Material.resources/examples
 order: 5000

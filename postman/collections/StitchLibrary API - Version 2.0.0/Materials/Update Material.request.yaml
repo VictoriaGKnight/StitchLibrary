@@ -1,13 +1,13 @@
 $kind: http-request
-url: "{{baseURL}}/api/materials/8"
+url: "{{baseUrl}}/api/materials/1"
 method: PUT
 body:
   type: json
   content: "{\r
 
-    \    \"quantity\": 2.25,\r
+    \    \"quantity\": 4.5,\r
 
-    \    \"notes\": \"Used 1.25 yards for a sewing project.\"\r
+    \    \"notes\": \"Cotton fabric reserved for the quilted floral tote bag.\"\r
 
     }"
 examples: ./.resources/Update Material.resources/examples

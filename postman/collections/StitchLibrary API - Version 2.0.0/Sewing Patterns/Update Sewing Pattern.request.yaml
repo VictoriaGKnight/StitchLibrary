@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/patterns/5"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"notes\": \"Includes an interior pocket, quilted exterior, and reinforced handles.\"\r
+
+    }"
+examples: ./.resources/Update Sewing Pattern.resources/examples
+order: 4000

@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseURL}}/api/materials/1"
+url: "{{baseUrl}}/api/materials/1"
 method: GET
 examples: ./.resources/Get Material by ID.resources/examples
 order: 2000
